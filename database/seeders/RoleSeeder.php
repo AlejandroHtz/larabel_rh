@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Permission;
+use App\Models\Role;
 
 class RoleSeeder extends Seeder
 {
@@ -14,11 +16,28 @@ class RoleSeeder extends Seeder
     {
         //
         $admin = Role::firstOrCreate(['name' => 'admin']);
-        $empleado = Role::firstOrCreate(['name' => 'empleado']);
+        $rh    = Role::firstOrCreate(['name' => 'rh']);
+        $user  = Role::firstOrCreate(['name' => 'user']);
 
-        $admin->permissions()->sync(Permission::all()->pluck('id'));
-        $empleado->permissions()->sync(
-            Permission::whereIn('name', ['view-dashboard', 'edit-profile'])->pluck('id')
+        $admin->permissions()->sync(
+            Permission::pluck('id')
+        );
+
+        $rh->permissions()->sync(
+            Permission::whereIn('name', [
+                'view-users',
+                'approve-users',
+                'view-employees',
+                'edit-employees',
+                'approve-vacations',
+            ])->pluck('id')
+        );
+
+        $user->permissions()->sync(
+            Permission::whereIn('name', [
+                'view-dashboard',
+                'request-vacations',
+            ])->pluck('id')
         );
     }
 }

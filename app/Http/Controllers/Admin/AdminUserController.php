@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Role;
 use App\Models\Employee;
+use App\Mail\UserApprovedMail;
+use Illuminate\Support\Facades\Mail;
 
 class AdminUserController extends Controller
 {
@@ -54,15 +57,32 @@ class AdminUserController extends Controller
             'approved_by'     => auth()->id(),
         ]);
 
+        
+
         $user->update([
         'status' => 'approved',
         ]);
 
         $user->roles()->sync([2]);
 
+        Mail::to($user->email)->send(new UserApprovedMail($user));
+
         return redirect()
             ->route('admin.users.index')
             ->with('success', 'Usuario aprobado correctamente');
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $request->validate([
+            'roles' => ['array'],
+        ]);
+
+        $user->roles()->sync($request->roles ?? []);
+
+        return redirect()
+            ->route('admin.users.index')
+            ->with('success', 'Roles actualizados');
     }
     
 }

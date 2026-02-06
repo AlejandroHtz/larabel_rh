@@ -10,9 +10,11 @@
             @endif
 
             @if(auth()->user()->hasPermission('manage-roles'))
-                <a href="{{ route('admin.roles') }}">Roles</a>
+                <a href="{{ route('admin.roles.index') }}">Roles</a>
             @endif
         </div>
+
+            
 
         <div class="flex items-center space-x-4">
             @if(auth()->user()->hasPermission('edit-profile'))

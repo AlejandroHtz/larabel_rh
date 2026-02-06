@@ -63,7 +63,12 @@
         <input type="date" name="birth_date" required>
     </div>
 
-    <button type="submit" class="mt-4 bg-green-600 text-white px-4 py-2">
+
+
+    <button
+        class="mt-4 bg-green-600 text-white px-4 py-2"
+        type="submit"
+        onclick="this.disabled=true; this.innerText='Ingresando...'; this.form.submit();">
         Aprobar usuario
     </button>
 </form>

@@ -68,4 +68,9 @@ class User extends Authenticatable implements MustVerifyEmail
             $q->where('name', $permission);
         })->exists();
     }
+
+    public function hasRole($role)
+    {
+        return $this->roles->contains('name', $role);
+    }
 }

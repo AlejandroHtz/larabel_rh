@@ -44,9 +44,11 @@
                 {{ __('Already registered?') }}
             </a>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
+          
+            <x-submit-button class="ms-3" >
+                 {{ __('Register') }}
+            </x-submit-button>
+
         </div>
     </form>
 </x-guest-layout>

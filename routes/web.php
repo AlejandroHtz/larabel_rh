@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Role;
 use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\RoleController;
 
 
 /*
@@ -81,12 +82,17 @@ Route::middleware(['auth', 'permission:approve-users'])
 
 Route::middleware(['auth', 'permission:manage-roles'])
     ->prefix('admin')
+    ->name('admin.')
     ->group(function () {
 
-        Route::put('/roles/{role}', function (Role $role) {
-            $role->permissions()->sync(request('permissions', []));
-            return back();
-        })->name('admin.roles.update');
+        Route::get('/roles', [RoleController::class, 'index'])
+            ->name('roles.index');
+
+        Route::get('/roles/{role}/edit', [RoleController::class, 'edit'])
+            ->name('roles.edit');
+
+        Route::put('/roles/{role}', [RoleController::class, 'update'])
+            ->name('roles.update');
     });
 
 /*
@@ -94,5 +100,21 @@ Route::middleware(['auth', 'permission:manage-roles'])
 | Auth
 |--------------------------------------------------------------------------
 */
+
+Route::middleware(['auth', 'permission:manage-roles'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get('/users', [AdminUserController::class, 'index'])
+            ->name('users.index');
+
+        Route::get('/users/{user}/edit', [AdminUserController::class, 'edit'])
+            ->name('users.edit');
+
+        Route::put('/users/{user}', [AdminUserController::class, 'update'])
+            ->name('users.update');
+    });
+
 
 require __DIR__.'/auth.php';

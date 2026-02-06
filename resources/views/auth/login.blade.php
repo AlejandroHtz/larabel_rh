@@ -49,9 +49,11 @@
                 </a>
             </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+            <x-submit-button class="ms-3">
+                Log in
+            </x-submit-button>
+    
+          
         </div>
     </form>
 </x-guest-layout>
